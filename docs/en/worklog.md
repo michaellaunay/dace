@@ -151,3 +151,10 @@ Version française : [`../fr/worklog.md`](../fr/worklog.md).
 - **Documentation refresh.** README states the dual-stack reality
   (88/88 on both stacks); architecture gains the modern-stack section
   (asyncio reactor step A, shims, substanced from upstream git).
+
+- **The reactor's command socket becomes overridable.**
+  ``get_socket_url()`` reads ``DACE_SOCKET_URL`` (default unchanged:
+  ``tcp://127.0.0.1:12345``). Needed the day the modern stack boots
+  beside the still-running legacy production on the same loopback —
+  both reactors would otherwise fight for the same port. Certified by
+  the full suite (88/88).

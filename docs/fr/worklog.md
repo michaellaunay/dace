@@ -162,3 +162,10 @@ English version: [`../en/worklog.md`](../en/worklog.md).
   bi-pile (88/88 sur les deux piles) ; l'architecture gagne la section
   pile moderne (réacteur asyncio étape A, shims, substanced depuis le
   git amont).
+
+- **Le socket de commande du réacteur devient surchargeable.**
+  ``get_socket_url()`` lit ``DACE_SOCKET_URL`` (défaut inchangé :
+  ``tcp://127.0.0.1:12345``). Nécessaire le jour où la pile moderne
+  démarre à côté de la production legacy encore en service sur le même
+  loopback — les deux réacteurs se disputeraient sinon le même port.
+  Certifié par la suite complète (88/88).

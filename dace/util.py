@@ -17,6 +17,7 @@ re-established when run, ZODB-conflict retry), the zmq PUSH command
 socket (tcp://127.0.0.1:12345) and ``DelayedCallback``, plus the
 ``@adapter``/``@utility`` venusian registration decorators.
 """
+import os
 import sys
 import time
 import unicodedata
@@ -892,8 +893,14 @@ def get_async_zmq_context():
 
 
 def get_socket_url():
-    """The reactor's command endpoint (PUSH/PULL, tcp://127.0.0.1:12345)."""
-    return 'tcp://127.0.0.1:12345'
+    """The reactor's command endpoint (PUSH/PULL).
+
+    Defaults to tcp://127.0.0.1:12345; override with the
+    ``DACE_SOCKET_URL`` environment variable when several stacks
+    must cohabit on the same loopback (e.g. the legacy production
+    still running beside the modern one until switchover).
+    """
+    return os.environ.get('DACE_SOCKET_URL', 'tcp://127.0.0.1:12345')
 
 
 def get_socket():
